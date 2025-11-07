@@ -33,6 +33,25 @@
             transition: transform 0.3s ease;
         }
         
+        /* 返回主页按钮样式 */
+        .back-home {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background: #f8fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-home:hover {
+            background: #edf2f7;
+            transform: translateX(-2px);
+        }
+        
         /* 标题样式 */
         h1 {
             text-align: center;
@@ -138,22 +157,71 @@
             color: #667eea;
         }
         
-        /* 按钮样式 */
-        #create-btn {
-            display: block;
-            width: 100%;
-            max-width: 200px;
-            margin: 30px auto 0;
-            padding: 14px 28px;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        /* 按钮样式 */
+        #create-btn {
+            display: block;
+            width: 100%;
+            max-width: 200px;
+            margin: 30px auto 0;
+            padding: 14px 28px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        /* 分享链接容器样式 */
+        .share-link-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* 分享链接样式 */
+        .share-link {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .share-link input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: white;
+        }
+        
+        .share-link #copy-btn {
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .share-link #copy-btn:hover {
+            background: linear-gradient(90deg, #45a049, #3d8b40);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(76, 175, 80, 0.4);
+        }
+        
+        .share-link #copy-btn:active {
+            transform: translateY(0);
         }
         
         #create-btn:hover {
@@ -165,16 +233,36 @@
             transform: translateY(0);
         }
         
-        /* 动画效果 */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 复制成功提示样式 */
+        .copy-success {
+            position: absolute;
+            top: -30px;
+            right: 0;
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            animation: fadeInOut 2s ease-in-out forwards;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-10px); }
+            20% { opacity: 1; transform: translateY(0); }
+            80% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
         }
         
         /* 响应式设计 */
@@ -239,6 +327,25 @@
                 return null;
             }
         }
+        
+        // 复制到剪贴板功能
+        function copyToClipboard(text, elementId) {
+            navigator.clipboard.writeText(text).then(function() {
+                // 显示复制成功提示
+                const successElement = document.createElement('span');
+                successElement.className = 'copy-success';
+                successElement.textContent = '已复制！';
+                document.getElementById(elementId).parentNode.appendChild(successElement);
+                
+                // 3秒后移除提示
+                setTimeout(function() {
+                    successElement.remove();
+                }, 3000);
+            }).catch(function() {
+                alert('复制失败，请手动复制');
+            });
+        }
+        
         window.onload = function () {
             document.getElementById('create-btn').addEventListener(
                 'click', 
@@ -288,7 +395,28 @@
                         alert('接龙创建失败');
                         return;
                     }
-                    alert('接龙创建成功');
+                    
+                    // 显示成功提示
+                    alert('接龙创建成功');
+                    
+                    // 生成并显示可分享的URL
+                    const shareLinkContainer = document.getElementById('share-link-container');
+                    const shareLinkElement = document.getElementById('share-link');
+                    const actualId = document.getElementById('create-id').value;
+                    
+                    // 构建完整的URL
+                    const currentUrl = window.location.origin + window.location.pathname;
+                    const baseUrl = currentUrl.replace('create.html', 'join.html');
+                    const fullShareUrl = baseUrl + '?id=' + actualId;
+                    
+                    // 设置链接并显示
+                    shareLinkElement.value = fullShareUrl;
+                    shareLinkContainer.style.display = 'block';
+                    
+                    // 复制按钮事件
+                    document.getElementById('copy-btn').addEventListener('click', function() {
+                        copyToClipboard(fullShareUrl, 'share-link');
+                    });
                 }) () }
             );
         }
@@ -297,6 +425,7 @@
 
 <body>
     <div class="container">
+        <a href="index.html" class="back-home">← 返回主页</a>
         <h1>创建接龙</h1>
         <div class="form-group">
             <span>接龙ID:</span><br>
@@ -324,6 +453,17 @@
             <textarea id="create-description" name="create-description" placeholder="请输入接龙描述"></textarea>
         </div>
         <button id="create-btn" type="submit">创建接龙</button>
+        
+        <!-- 分享链接容器 -->
+        <div id="share-link-container" class="share-link-container">
+            <h3>分享你的接龙：</h3>
+            <div class="share-link">
+                <input type="text" id="share-link" readonly>
+                <button id="copy-btn">复制链接</button>
+            </div>
+            <p style="font-size: 13px; color: #64748b; margin-top: 10px;">
+                复制上方链接并分享给朋友，他们可以直接点击链接参与你的接龙！</p>
+        </div>
     </div>
 </body>
 

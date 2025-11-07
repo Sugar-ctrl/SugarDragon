@@ -5,37 +5,153 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>接龙神器</title>
         <style>
-            h1 {
+            /* 全局样式重置和基础设置 */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                background-attachment: fixed;
+                color: #333;
+                line-height: 1.6;
+                padding: 20px;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            
+            /* 主容器样式 */
+            .container {
+                max-width: 600px;
+                width: 100%;
+                margin: 0 auto;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                padding: 40px;
+                transition: transform 0.3s ease;
                 text-align: center;
             }
-            button {
-                display: block;
+            
+            /* 标题样式 */
+            h1 {
+                text-align: center;
+                color: #4a5568;
+                margin-bottom: 40px;
+                font-size: 28px;
+                font-weight: 700;
+                position: relative;
+                padding-bottom: 15px;
+            }
+            
+            h1::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 60px;
+                height: 4px;
+                background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+                border-radius: 2px;
+            }
+            
+            /* 按钮容器样式 */
+            .button-container {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                max-width: 300px;
                 margin: 0 auto;
             }
-            #create-btn, #join-btn {
-                padding: 10px 20px;
-                font-size: 16px;
-                margin-top: 20px;
-                margin-bottom: 20px;
+            
+            /* 按钮样式 */
+            .btn {
+                display: block;
+                width: 100%;
+                padding: 16px 28px;
                 border: none;
-                border-radius: 5px;
-            }
-            #create-btn {
-                background-color: #4CAF50;
-                color: white;
-            }
-            #join-btn {
-                background-color: #008CBA;
-                color: white;
-            }
-            a {
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
                 text-decoration: none;
+                color: white;
+                font-family: inherit;
+            }
+            
+            /* 创建接龙按钮 */
+            #create-btn {
+                background: linear-gradient(90deg, #4CAF50 0%, #45a049 100%);
+                box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+            }
+            
+            #create-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+            }
+            
+            /* 参与接龙按钮 */
+            #join-btn {
+                background: linear-gradient(90deg, #008CBA 0%, #007bb5 100%);
+                box-shadow: 0 4px 12px rgba(0, 140, 186, 0.3);
+            }
+            
+            #join-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 16px rgba(0, 140, 186, 0.4);
+            }
+            
+            /* 按钮:active 状态 */
+            .btn:active {
+                transform: translateY(0);
+            }
+            
+            /* 响应式设计 */
+            @media (max-width: 768px) {
+                body {
+                    padding: 15px;
+                }
+                
+                .container {
+                    padding: 30px 25px;
+                }
+                
+                h1 {
+                    font-size: 24px;
+                    margin-bottom: 30px;
+                }
+                
+                .btn {
+                    padding: 14px 24px;
+                    font-size: 15px;
+                }
+            }
+            
+            @media (max-width: 480px) {
+                .container {
+                    padding: 25px 20px;
+                }
+                
+                h1 {
+                    font-size: 22px;
+                }
             }
         </style>
     </head>
     <body>
-        <h1>接龙神器</h1>
-        <a href="create.html"><button id="create-btn">创建接龙</button></a>
-        <a href="join.html"><button id="join-btn">参与接龙</button></a>
+        <div class="container">
+            <h1>接龙神器</h1>
+            <div class="button-container">
+                <a href="create.html" class="btn" id="create-btn">创建接龙</a>
+                <a href="join.html" class="btn" id="join-btn">参与接龙</a>
+            </div>
+        </div>
     </body>
 </html>

@@ -33,6 +33,25 @@
             transition: transform 0.3s ease;
         }
         
+        /* 返回主页按钮样式 */
+        .back-home {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 16px;
+            background: #f8fafc;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-home:hover {
+            background: #edf2f7;
+            transform: translateX(-2px);
+        }
+        
         /* 标题样式 */
         h1 {
             text-align: center;
@@ -520,12 +539,23 @@
                     alert('接龙已不存在，请刷新页面后重新查询');
                 }
             });
+
+            // 从URL获取接龙ID参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const dragonIdParam = urlParams.get('id');
+            
+            // 如果URL中有id参数，自动填入并查询
+            if (dragonIdParam) {
+                document.getElementById('join-id').value = dragonIdParam;
+                document.getElementById('query-btn').click();
+            }
         }
     </script>
 </head>
 
 <body>
     <div class="container">
+        <a href="index.html" class="back-home">← 返回主页</a>
         <h1>参与接龙</h1>
         
         <!-- 接龙ID输入 -->
